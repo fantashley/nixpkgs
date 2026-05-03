@@ -27,10 +27,10 @@ jobs:
             ci/github-script
       
       - uses: actions/create-github-app-token@1b10c78c7865c340bc4f6099eb2f838309f1e8c3 # v3.1.1
-        if: vars.NIXPKGS_BRANCH_CHECK_CLIENT_ID
+        if: vars.NIXPKGS_BRANCH_CHECK_APP_ID
         id: app-token
         with:
-          client-id: ${{ vars.NIXPKGS_BRANCH_CHECK_CLIENT_ID }}
+          app-id: ${{ vars.NIXPKGS_BRANCH_CHECK_CLIENT_ID }}
           private-key: ${{ secrets.NIXPKGS_BRANCH_CHECK_APP_PRIVATE_KEY }}
           permission-pull-requests: write
       
