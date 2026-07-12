@@ -116,6 +116,19 @@ stdenv.mkDerivation (finalAttrs: {
     find . -iname \*CMakeLists.txt -exec sed -i -e 's/pybind11_native_proto_caster/pybind11_protobuf::pybind11_native_proto_caster/' '{}' \;
     sed -i -e 's/TARGET pybind11_native_proto_caster/TARGET pybind11_protobuf::pybind11_native_proto_caster/' cmake/check_deps.cmake
     sed -i -e "/protobuf/ { s/.*,/'protobuf >= 5.26',/ }" ortools/python/setup.py.in
+  ''
+  # check_dependencies.py does `from pkg_resources import parse_version`, but
+  # pkg_resources was removed in setuptools 82. Its ctest,
+  # python_contrib_check_dependencies, therefore fails and or-tools does not
+  # build at all. Upstream deleted the script as deprecated in
+  # https://github.com/google/or-tools/commit/957379e02, which landed after the
+  # v9.15 release; do the same here. examples/contrib/CMakeLists.txt file(GLOB)s
+  # its tests, so removing the file deregisters the test.
+  #
+  # Drop this once or-tools > 9.15 is packaged (the `rm` will fail loudly).
+  + ''
+    rm examples/contrib/check_dependencies.py
+    rm examples/notebook/contrib/check_dependencies.ipynb
   '';
 
   cmakeFlags = [
